@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Video2prompt 设置</title>
+    <link rel="stylesheet" href="./options.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="workspace">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">VIDEO2PROMPT</p>
+            <h1>设置</h1>
+            <p class="hero-note">配置 OpenAI-compatible 接口、模型名称与视频反推系统提示词。</p>
+          </div>
+          <p id="status-badge" class="status-badge" aria-live="polite">正在加载设置</p>
+        </header>
+
+        <div class="content-grid">
+          <form id="settings-form" class="settings-form" novalidate>
+            <section class="form-section" aria-labelledby="connection-section-title">
+              <div class="section-heading">
+                <h2 id="connection-section-title">连接配置</h2>
+                <p>接口信息仅保存在浏览器本地扩展存储中，不会写入页面或源码。</p>
+              </div>
+
+              <label class="field" for="apiBaseUrl">
+                <span>API Base URL</span>
+                <input
+                  id="apiBaseUrl"
+                  name="apiBaseUrl"
+                  type="url"
+                  inputmode="url"
+                  autocomplete="url"
+                  placeholder="https://api.example.com/v1"
+                >
+                <small>支持直接粘贴完整的 <code>/chat/completions</code> endpoint，保存时会自动规范化。</small>
+              </label>
+
+              <label class="field" for="modelName">
+                <span>模型名称</span>
+                <input
+                  id="modelName"
+                  name="modelName"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="gpt-4.1-mini"
+                >
+              </label>
+
+              <label class="field" for="apiKey">
+                <span>API Key</span>
+                <input
+                  id="apiKey"
+                  name="apiKey"
+                  type="password"
+                  autocomplete="off"
+                  placeholder="sk-..."
+                >
+                <small id="saved-key-status" class="field-hint" aria-live="polite">当前未保存 API Key</small>
+              </label>
+            </section>
+
+            <section class="form-section" aria-labelledby="prompt-section-title">
+              <div class="section-heading">
+                <h2 id="prompt-section-title">系统提示词</h2>
+                <p>你可以按自己的方法论重写系统提示词，默认模板仍然适合作为稳健 MVP 的起点。</p>
+              </div>
+
+              <label class="field field-large" for="systemPrompt">
+                <span>自定义系统提示词</span>
+                <textarea
+                  id="systemPrompt"
+                  name="systemPrompt"
+                  rows="16"
+                  spellcheck="false"
+                ></textarea>
+                <small id="prompt-status" class="field-hint" aria-live="polite">当前使用默认系统提示词</small>
+              </label>
+            </section>
+
+            <div class="actions">
+              <button id="save-button" type="submit" class="button button-primary">保存设置</button>
+              <button id="test-button" type="button" class="button button-secondary">测试连接</button>
+              <button id="reset-prompt-button" type="button" class="button button-secondary">恢复默认提示词</button>
+              <button id="clear-key-button" type="button" class="button button-ghost">清除 API Key</button>
+            </div>
+
+            <p id="validation-message" class="message" hidden aria-live="polite"></p>
+            <p id="connection-message" class="message" hidden aria-live="polite"></p>
+          </form>
+
+          <aside class="sidebar" aria-label="设置说明">
+            <section class="sidebar-block">
+              <h2>本地隐私</h2>
+              <p>API Key 与系统提示词仅保存在扩展本地存储中。测试连接和正式分析都会从后台读取本地配置，不会暴露到网页 DOM。</p>
+            </section>
+
+            <section class="sidebar-block">
+              <h2>推荐做法</h2>
+              <p>先使用默认系统提示词打通链路，再逐步加入你的分镜习惯、镜头语言、风格约束和输出格式要求。</p>
+            </section>
+
+            <section class="sidebar-block sidebar-block-accent">
+              <h2>当前页面用途</h2>
+              <p>这里只负责配置，不负责直接分析视频。保存成功后回到结果页即可继续网页视频或本地视频分析。</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>

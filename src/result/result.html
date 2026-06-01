@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Video2prompt 结果</title>
+    <link rel="stylesheet" href="./result.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <aside class="app-rail" aria-label="结果页快捷操作">
+        <div class="rail-brand" aria-hidden="true">
+          <span class="rail-brand-mark">V</span>
+        </div>
+        <button
+          id="rail-analyze-button"
+          class="rail-button rail-button-current"
+          type="button"
+        >
+          <span class="rail-button-icon" aria-hidden="true">A</span>
+          <span class="rail-button-label">分析</span>
+        </button>
+        <button id="rail-upload-button" class="rail-button" type="button">
+          <span class="rail-button-icon" aria-hidden="true">U</span>
+          <span class="rail-button-label">上传</span>
+        </button>
+        <button id="rail-settings-button" class="rail-button" type="button">
+          <span class="rail-button-icon" aria-hidden="true">S</span>
+          <span class="rail-button-label">设置</span>
+        </button>
+      </aside>
+
+      <section id="empty-state" class="panel-shell" data-mode="idle">
+        <header class="panel-header">
+          <div>
+            <p class="brand-text">Video2Prompt</p>
+            <h1>结果</h1>
+            <p id="status-source-summary" class="source-summary">当前没有进行中的任务</p>
+          </div>
+          <span id="status-chip" class="status-chip">待开始</span>
+        </header>
+
+        <section class="panel-section panel-section-hero" aria-labelledby="task-status-title">
+          <div class="hero-copy">
+            <p id="task-status-kicker" class="status-kicker">网页视频分析</p>
+            <h2 id="task-status-title" class="status-title">准备分析当前网页视频</h2>
+            <p id="task-status-description" class="status-description">
+              在网页上右键点击视频后开始分析；如果网页无法抽帧，也可以直接上传本地视频。
+            </p>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-orbit hero-orbit-large"></div>
+            <div class="hero-orbit hero-orbit-small"></div>
+            <div class="hero-core">
+              <span id="hero-core-label" class="hero-core-label">READY</span>
+              <span id="hero-core-caption" class="hero-core-caption">等待开始</span>
+            </div>
+          </div>
+
+          <p id="task-status-note" class="status-note">
+            优先分析当前页面视频，网页抽帧受限时再改用本地上传。
+          </p>
+        </section>
+
+        <section id="task-progress-section" class="panel-section" hidden>
+          <div class="section-header">
+            <h3 class="section-title">当前进度</h3>
+            <p id="task-progress-summary" class="section-subtitle">正在同步任务状态...</p>
+          </div>
+          <ol id="task-step-list" class="step-list"></ol>
+        </section>
+
+        <section id="task-error-section" class="panel-section" hidden>
+          <div class="section-header">
+            <h3 id="task-error-title" class="section-title">分析失败</h3>
+            <p id="task-error-message" class="section-subtitle"></p>
+          </div>
+          <p id="task-error-detail" class="error-detail" hidden></p>
+          <div class="action-cluster">
+            <button id="error-next-action-button" class="primary-button" type="button" hidden>
+              继续处理
+            </button>
+          </div>
+        </section>
+
+        <section id="upload-result" class="panel-section" hidden>
+          <div class="section-header">
+            <h3 class="section-title">结构化结果</h3>
+            <p id="upload-result-meta" class="section-subtitle" hidden></p>
+          </div>
+          <pre id="upload-result-text" class="result-text"></pre>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-header">
+            <h3 class="section-title">开始新任务</h3>
+            <p class="section-subtitle">先分析当前页面；不通时再切到本地上传。</p>
+          </div>
+
+          <div class="button-stack">
+            <button id="analyze-page-button" class="primary-button" type="button">
+              分析当前页面视频
+            </button>
+            <button id="reanalyze-button" class="secondary-button" type="button">
+              重新分析当前页面
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section panel-section-upload">
+          <div class="section-header">
+            <h3 class="section-title">本地上传备用入口</h3>
+            <button id="focus-upload-button" class="text-button" type="button">
+              定位到上传
+            </button>
+          </div>
+
+          <p class="panel-intro">
+            上传本地视频后，扩展会先在本地抽帧，再把关键帧发送给 AI 生成结构化提示词。
+          </p>
+
+          <div class="field-group">
+            <label class="field-label" for="upload-video-input">选择视频文件</label>
+            <input
+              id="upload-video-input"
+              class="file-input"
+              type="file"
+              accept="video/*"
+            >
+          </div>
+
+          <div class="button-stack">
+            <button id="upload-start-button" class="secondary-button" type="button">
+              上传本地视频并分析
+            </button>
+            <button id="copy-prompt-button" class="secondary-button" type="button">
+              复制完整提示词
+            </button>
+          </div>
+
+          <p
+            id="upload-progress"
+            class="status-inline"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+          <p
+            id="upload-error"
+            class="status-inline status-inline-error"
+            aria-live="polite"
+            hidden
+          ></p>
+          <p
+            id="action-feedback"
+            class="status-inline status-inline-success"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-header">
+            <h3 class="section-title">辅助操作</h3>
+            <p class="section-subtitle">设置 API、恢复任务，或切换备用入口。</p>
+          </div>
+
+          <div class="button-stack">
+            <button id="open-settings-button" class="ghost-button" type="button">
+              打开设置页
+            </button>
+          </div>
+        </section>
+
+        <textarea
+          id="clipboard-fallback"
+          class="clipboard-fallback"
+          tabindex="-1"
+          aria-hidden="true"
+        ></textarea>
+      </section>
+    </main>
+
+    <script type="module" src="./result.js"></script>
+  </body>
+</html>

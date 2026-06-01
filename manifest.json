@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Video2prompt",
+  "version": "0.1.0",
+  "description": "将视频整理为结构化提示词的浏览器扩展。",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content/content-script.js"
+      ]
+    }
+  ],
+  "options_page": "src/options/options.html",
+  "side_panel": {
+    "default_path": "src/result/result.html"
+  },
+  "action": {
+    "default_title": "Video2prompt"
+  }
+}
